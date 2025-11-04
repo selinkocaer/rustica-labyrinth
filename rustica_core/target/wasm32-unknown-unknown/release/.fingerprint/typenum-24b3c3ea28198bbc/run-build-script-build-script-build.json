@@ -1,0 +1,1 @@
+{"rustc":17273738520181233363,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[857979250431893282,"build_script_build",false,9430943811225751059]],"local":[{"RerunIfChanged":{"output":"wasm32-unknown-unknown\\release\\build\\typenum-24b3c3ea28198bbc\\output","paths":["tests"]}}],"rustflags":["--cfg=web_sys_unstable_apis"],"config":0,"compile_kind":0}
