@@ -176,36 +176,21 @@ export default function Maze() {
                             const lines = [
                                 "Yolun sonuna geldin.",
                                 "Her kapının ardında bir parça gerçek, bir parça sen vardı.",
-                                "Bazı sorular kolaydı, bazıları yordu; ama hiçbiri seni durduramadı.",
                                 "",
-                                "Çünkü bu oyunun cevabı asla sadece kelimelerde gizli değildi.",
-                                "Her soruda bir anı, her hatada bir iz, her denemede biraz daha sen vardın.",
+                                "Bazılarını kolay geçtin, bazılarında takıldın…",
+                                "Ama hiçbirinde vazgeçmedin.",
                                 "",
-                                "Belki fark ettin…",
-                                "Kodlar arasında sadece bir sistem değil, bir anlam aradın.",
-                                "Ve bulduğun şey, satırlarda değil — kalbinde yankılandı.",
+                                "Çünkü bu oyunun cevabı sadece kelimelerde değildi.",
+                                "Her soruda biraz anı, biraz his, biraz sen gizliydi.",
                                 "",
-                                "Bu labirent seni sınamadı.",
-                                "Sadece sana kim olduğunu hatırlattı:",
-                                "Sabırlı, inatçı, düşünen, hisseden bir ruh olduğunu.",
+                                "Anlamı ararken fark ettin;",
+                                "Yolun taşlarını biz değil, anılar dizmişti.",
+                                "Her adımda bir tebessüm, her durakta bir iz vardı.",
                                 "",
-                                "Her yanıtın ardında bir gülümseme saklıydı.",
-                                "Her yanlışta biraz daha güçlendin.",
-                                "Ve sonunda, bu yolculuğun en doğru cevabı bir sözcük değil… bir his oldu.",
-                                "",
-                                "‘Değer’di o.",
-                                "Kimin ölçtüğü, kimin anladığı, kimin unuttuğu önemli değil.",
-                                "Senin değerini hiçbir mesafe eksiltemez.",
-                                "Sessizlik bile onu susturamaz.",
-                                "O var — çünkü sen varsın.",
-                                "",
-                                "Bir sistemin içinde bile ışık olmayı seçtin.",
-                                "Her karanlık hücreye kendi rengini taşıdın.",
-                                "",
-                                "Ve şimdi, tüm kapılar ardında sessizlik varken, bir şey fısıldıyor içinden:",
-                                "“Bu yol bitmedi.”",
-                                "Çünkü değer, bitiş çizgilerinde değil, devam edebilme cesaretindedir.",
-                                "",
+                                "Ve sonunda anladın:",
+                                "‘Değer.’",
+                                "Kimin gördüğü, kimin unuttuğu fark etmez.",
+                                "Senin değerini hiçbir mesafe, hiçbir sessizlik eksiltemez.",
                                 "Teşekkür ederim.",
                                 "Bu yolculuğu benimle tamamladığın için.",
                                 "",
@@ -224,7 +209,7 @@ export default function Maze() {
                                     if (!finalOpen) return;
                                     const full = lines.join("\n");
                                     let i = 0;
-                                    const speed = 22;
+                                    const speed = 40;
                                     const timer = setInterval(() => {
                                         setText(full.slice(0, i++));
                                         if (i > full.length) clearInterval(timer);
