@@ -45,7 +45,7 @@ export const gates: Gate[] = [
         question: "Bu çocuk, hangi iki kişinin birleşimi?",
         hint1: "salaklar",
         hint2: "Sevcan-Fuat",
-        image: "/src/assets/data/gate8_child.png",
+        image: "gate8_child.png",
     },
     {
         id: 9,

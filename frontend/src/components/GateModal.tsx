@@ -13,7 +13,9 @@ export default function GateModal({ gate, onClose, onCorrect, playerName = "codo
 
     useEffect(() => {
         if (!initPromise.current) {
-            initPromise.current = init(); // .wasm’ı yükler
+            // wasm dosyasını açıkça göster + cache-bust parametresi
+            const wasmUrl = new URL("../rustica_core/pkg/rustica_core_bg.wasm?v=5", import.meta.url);
+            initPromise.current = init(wasmUrl);
         }
     }, []);
 
