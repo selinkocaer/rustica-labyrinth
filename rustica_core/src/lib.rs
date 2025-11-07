@@ -1,4 +1,5 @@
 use wasm_bindgen::prelude::*;
+
 #[wasm_bindgen]
 pub fn check_answer(id: u32, answer: String, _player: String) -> bool {
     let mut a = answer.trim().to_lowercase();
