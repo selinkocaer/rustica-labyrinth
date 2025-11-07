@@ -128,7 +128,7 @@ export default function Maze() {
                         if (x === player.x && y === player.y) {
                             return (
                                 <div key={`${x}-${y}`} className={`cell player`}>
-                                    <img src="/src/assets/character.png" alt="Player" className="player-img" />
+                                    <img src="/character.png" alt="Player" className="player-img" />
                                 </div>
                             );
                         }
