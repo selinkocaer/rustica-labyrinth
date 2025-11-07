@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import type { Gate } from "../assets/data/gates";
 
-// wasm-pack (target: web) çıktısından hem init'i hem de fonksiyonu al
+// ⬇️ İKİ seviye yukarı: components -> src -> .. = frontend; sonra rustica_core/pkg
 import init, { check_answer } from "../rustica_core/pkg/rustica_core.js";
 
 export default function GateModal({ gate, onClose, onCorrect, playerName = "codomer" }: { gate: Gate; onClose: () => void; onCorrect: () => void; playerName?: string }) {
     const [answer, setAnswer] = useState("");
     const [hintLevel, setHintLevel] = useState(0);
 
-    // init'i yalnızca bir kez tetiklemek için promise saklıyoruz
+    // ⬇️ init’i tek seferlik Promise olarak saklıyoruz
     const initPromise = useRef<Promise<unknown> | null>(null);
 
     useEffect(() => {
         if (!initPromise.current) {
-            // Argüman vermeden çağırınca JS glue, .wasm dosyasını kendi doğru yoldan fetch eder
-            initPromise.current = init();
+            initPromise.current = init(); // .wasm’ı yükler
         }
     }, []);
 
@@ -30,12 +29,11 @@ export default function GateModal({ gate, onClose, onCorrect, playerName = "codo
         // wasm kesin yüklensin
         await (initPromise.current ?? (initPromise.current = init()));
 
-        // Rust fonksiyonu (wasm-pack exports) — tipler aşağıdaki .d.ts ile netleşir
         const ok = check_answer(gate.id as any, answer, playerName);
 
         if (ok) {
             onCorrect();
-            const successMessages = [
+            const success = [
                 "Doğru! 🧠 Zeka sınırlarını zorluyorsun!",
                 "Bravo! 🚪 Kapı açıldı… içeri gir.",
                 "Mükemmel! 💫 Beyin hücreleri dans ediyor.",
@@ -47,33 +45,21 @@ export default function GateModal({ gate, onClose, onCorrect, playerName = "codo
                 "Kapı açıldı! 🔑 Değerin arttı.",
                 "Seninle oyun bile rekabet edemez 😎",
             ];
-            showToast(successMessages[Math.floor(Math.random() * successMessages.length)], "success");
+            showToast(success[Math.floor(Math.random() * success.length)], "success");
         } else {
-            const failMessages = ["Yanlış... ama şık bir denemeydi 😅", "Hmm, kedi bile güldü 🐱", "Yanlış... ama az kaldı! 🧩", "Bu cevap başka evrende doğru olabilir 🌌", "Baby Yoda üzüldü 😢", "Kediye sor istersen, o belki bilir 😼", "Hatalı... ama mizahın yerinde 😂", "Tekrar dene, kahve al gel ☕", "Yine olmadı... ama denemek güzeldir 💪", "Yaklaştın ama kapı hala kilitli 🔒"];
-            showToast(failMessages[Math.floor(Math.random() * failMessages.length)], "error");
+            const fail = ["Yanlış... ama şık bir denemeydi 😅", "Hmm, kedi bile güldü 🐱", "Yanlış... ama az kaldı! 🧩", "Bu cevap başka evrende doğru olabilir 🌌", "Baby Yoda üzüldü 😢", "Kediye sor istersen, o belki bilir 😼", "Hatalı... ama mizahın yerinde 😂", "Tekrar dene, kahve al gel ☕", "Yine olmadı... ama denemek güzeldir 💪", "Yaklaştın ama kapı hala kilitli 🔒"];
+            showToast(fail[Math.floor(Math.random() * fail.length)], "error");
         }
-    }
-
-    function stop(e: React.MouseEvent) {
-        e.stopPropagation();
     }
 
     return (
         <div className="modal" onClick={onClose}>
-            <div className="dialog" onClick={stop}>
+            <div className="dialog" onClick={(e) => e.stopPropagation()}>
                 <h3>{gate.title}</h3>
                 <p style={{ whiteSpace: "pre-wrap" }}>{gate.question}</p>
                 {gate.image && <img src={gate.image} alt={gate.title} className="gate-image" loading="eager" />}
 
-                <input
-                    autoFocus
-                    placeholder="Cevabın…"
-                    value={answer}
-                    onChange={(e) => setAnswer(e.target.value)}
-                    onKeyDown={(e) => {
-                        if (e.key === "Enter") submit();
-                    }}
-                />
+                <input autoFocus placeholder="Cevabın…" value={answer} onChange={(e) => setAnswer(e.target.value)} onKeyDown={(e) => e.key === "Enter" && submit()} />
 
                 <div className="row">
                     <button onClick={() => setHintLevel((h) => Math.min(2, h + 1))}>İpucu</button>

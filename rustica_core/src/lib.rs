@@ -6,7 +6,7 @@ pub fn check_answer(id: u32, answer: String, _player: String) -> bool {
     a = a.split_whitespace().collect::<Vec<_>>().join(" ");
     match id {
         1 => a == "yoda",
-        2 =>  a == "ev yakan kedi" || a == "evi yakan kedi",
+        2 => a == "ev yakan kedi" || a == "evi yakan kedi",
         3 => a == "deccal",
         4 => a == "çok tatlı" || a == "cok tatli",
         5 => a ==  "kürt" || a == "kürtler",

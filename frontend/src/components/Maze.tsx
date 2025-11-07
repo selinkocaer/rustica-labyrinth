@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { gates } from "../assets/data/gates";
 import GateModal from "./GateModal";
+// DOĞRU (iki seviye yukarı)
 import init, { check_answer } from "../rustica_core/pkg/rustica_core.js";
 
 type Cell = "wall" | "path" | "gate" | "player";

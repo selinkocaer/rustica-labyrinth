@@ -15,5 +15,6 @@
         "noUnusedLocals": false,
         "noUnusedParameters": false
     },
-    "include": ["src", "../rustica_core/pkg", "public/rustica_core.js"]
+
+    "include": ["src", "src/types", "vite-env.d.ts"]
 }
