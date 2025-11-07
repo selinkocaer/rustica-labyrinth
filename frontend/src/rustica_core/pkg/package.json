@@ -1,0 +1,15 @@
+{
+  "name": "rustica_core",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "rustica_core_bg.wasm",
+    "rustica_core.js",
+    "rustica_core.d.ts"
+  ],
+  "main": "rustica_core.js",
+  "types": "rustica_core.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
