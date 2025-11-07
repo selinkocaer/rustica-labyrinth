@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-export function check_answer(id: number, answer: string, player: string): boolean;
+export function check_answer(id: number, answer: string, _player: string): boolean;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 

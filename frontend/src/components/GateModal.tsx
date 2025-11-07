@@ -27,7 +27,8 @@ export default function GateModal({ gate, onClose, onCorrect, playerName = "codo
 
     async function submit() {
         await (initPromise.current ?? (initPromise.current = init()));
-        const idNum = Number(gate.id); // string değil, number!
+
+        const idNum = Number(gate.id); // 🔴 çok kritik
         const ok = check_answer(idNum, answer, playerName);
 
         if (ok) {

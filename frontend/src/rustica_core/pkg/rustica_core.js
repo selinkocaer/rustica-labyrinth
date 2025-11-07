@@ -65,13 +65,13 @@ function passStringToWasm0(arg, malloc, realloc) {
 /**
  * @param {number} id
  * @param {string} answer
- * @param {string} player
+ * @param {string} _player
  * @returns {boolean}
  */
-export function check_answer(id, answer, player) {
+export function check_answer(id, answer, _player) {
     const ptr0 = passStringToWasm0(answer, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
     const len0 = WASM_VECTOR_LEN;
-    const ptr1 = passStringToWasm0(player, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const ptr1 = passStringToWasm0(_player, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
     const len1 = WASM_VECTOR_LEN;
     const ret = wasm.check_answer(id, ptr0, len0, ptr1, len1);
     return ret !== 0;
