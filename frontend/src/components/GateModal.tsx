@@ -26,10 +26,10 @@ export default function GateModal({ gate, onClose, onCorrect, playerName = "codo
     }
 
     async function submit() {
-        // wasm kesin yüklensin
         await (initPromise.current ?? (initPromise.current = init()));
 
-        const ok = check_answer(gate.id as any, answer, playerName);
+        const idNum = Number(gate.id); // 🔥 String ise sayıya çevir
+        const ok = check_answer(idNum, answer, playerName);
 
         if (ok) {
             onCorrect();
