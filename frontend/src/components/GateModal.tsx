@@ -1,19 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { Gate } from "../assets/data/gates";
-
-// ⬇️ İKİ seviye yukarı: components -> src -> .. = frontend; sonra rustica_core/pkg
 import init, { check_answer } from "../rustica_core/pkg/rustica_core.js";
 
 export default function GateModal({ gate, onClose, onCorrect, playerName = "codomer" }: { gate: Gate; onClose: () => void; onCorrect: () => void; playerName?: string }) {
     const [answer, setAnswer] = useState("");
-    const [hintLevel, setHintLevel] = useState(0);
-
-    // ⬇️ init’i tek seferlik Promise olarak saklıyoruz
+    const [hintShown, setHintShown] = useState(false); // sadece 1 ipucu
     const initPromise = useRef<Promise<unknown> | null>(null);
 
     useEffect(() => {
         if (!initPromise.current) {
-            // wasm dosyasını açıkça göster + cache-bust parametresi
             const wasmUrl = new URL("../rustica_core/pkg/rustica_core_bg.wasm?v=5", import.meta.url);
             initPromise.current = init(wasmUrl);
         }
@@ -29,8 +24,7 @@ export default function GateModal({ gate, onClose, onCorrect, playerName = "codo
 
     async function submit() {
         await (initPromise.current ?? (initPromise.current = init()));
-
-        const idNum = Number(gate.id); // 🔴 çok kritik
+        const idNum = Number(gate.id);
         const ok = check_answer(idNum, answer, playerName);
 
         if (ok) {
@@ -64,13 +58,26 @@ export default function GateModal({ gate, onClose, onCorrect, playerName = "codo
                 <input autoFocus placeholder="Cevabın…" value={answer} onChange={(e) => setAnswer(e.target.value)} onKeyDown={(e) => e.key === "Enter" && submit()} />
 
                 <div className="row">
-                    <button onClick={() => setHintLevel((h) => Math.min(2, h + 1))}>İpucu</button>
+                    <button
+                        onClick={() => {
+                            if (!hintShown) setHintShown(true);
+                            else showToast("Daha fazla ipucu yok 😏", "error");
+                        }}
+                    >
+                        İpucu
+                    </button>
                     <button onClick={submit}>Gönder</button>
-                    <button onClick={onClose}>Kapat</button>
+                    <button
+                        onClick={() => {
+                            setHintShown(false);
+                            onClose();
+                        }}
+                    >
+                        Kapat
+                    </button>
                 </div>
 
-                {hintLevel >= 1 && <div className="hint">💡 {gate.hint1}</div>}
-                {hintLevel >= 2 && <div className="hint">💡 {gate.hint2}</div>}
+                {hintShown && <div className="hint">💡 {gate.hint1}</div>}
             </div>
         </div>
     );
